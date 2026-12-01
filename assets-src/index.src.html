@@ -1328,8 +1328,8 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){if(
  var alvos=[$(".dock-wa"),fl].filter(Boolean);
  var topo=$(".hero .ctas"),chave="geral",feito=false,topoFora=false,fimVisivel=0,noSet=false;
  function mostra(){var on=topoFora&&!fimVisivel;[dock,fl].forEach(function(x){if(x)x.classList.toggle("on",on)})}
- function troca(a,el,txt,anima){if(el.textContent===txt)return;if(!anima||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=txt;return}
-  a.classList.add("troca");setTimeout(function(){el.textContent=txt;a.classList.remove("troca")},200)}
+ function troca(a,el,txt,anima){a._txt=txt;if(el.textContent===txt&&!a.classList.contains("troca"))return;if(!anima||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=txt;return}
+  if(a.classList.contains("troca"))return;a.classList.add("troca");setTimeout(function(){el.textContent=a._txt;a.classList.remove("troca")},200)}
  function rotulo(k,anima){chave=k;var R=ROT[pt()?"pt":"en"];alvos.forEach(function(a){a.dataset.msg=k;troca(a,$(".dock-rot",a),R[k]||R.geral,anima)})}
  /* botão da esquerda: fora do montador leva até ele; dentro mostra o total ao vivo; depois do resultado, agenda no Fresha */
  function esquerda(anima){var txt,href;
@@ -1337,7 +1337,7 @@ $$(".lang button").forEach(function(b){b.addEventListener("click",function(){if(
   else if(noSet){txt=T("Total ","Total ")+(ultimo.total||"");href="#resumo";d2.removeAttribute("target")}
   else{txt=T("Build my set","Montar meu set");href="#montar";d2.removeAttribute("target")}
   d2.href=href;troca(d2,d2t,txt,anima)}
- window.waTotal=function(){if(noSet&&!feito&&d2t)d2t.textContent=T("Total ","Total ")+(ultimo.total||"")};
+ window.waTotal=function(){if(noSet&&!feito&&d2t){d2._txt=T("Total ","Total ")+(ultimo.total||"");if(!d2.classList.contains("troca"))d2t.textContent=d2._txt}};
  if("IntersectionObserver" in window){
   if(topo)new IntersectionObserver(function(e){topoFora=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;mostra()}).observe(topo);
   var fins=$$("[data-sem-dock],footer,#resumo .acoes");
